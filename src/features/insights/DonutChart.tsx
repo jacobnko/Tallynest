@@ -29,29 +29,27 @@ export function DonutChart({
   const circumference = 2 * Math.PI * radius;
   const total = slices.reduce((sum, s) => sum + s.value, 0);
 
-  let offsetAccum = 0;
-  const arcs = slices
-    .filter((s) => s.value > 0)
-    .map((slice, i) => {
-      const fraction = total > 0 ? slice.value / total : 0;
-      const dash = fraction * circumference;
-      const arc = (
-        <Circle
-          key={i}
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          stroke={slice.color}
-          strokeWidth={strokeWidth}
-          strokeDasharray={`${dash} ${circumference - dash}`}
-          strokeDashoffset={-offsetAccum}
-          strokeLinecap="butt"
-          fill="none"
-        />
-      );
-      offsetAccum += dash;
-      return arc;
-    });
+  // Precompute each slice's dash length and start offset immutably.
+  const visible = slices.filter((s) => s.value > 0);
+  const dashes = visible.map((s) => (total > 0 ? (s.value / total) * circumference : 0));
+  const arcs = visible.map((slice, i) => {
+    const dash = dashes[i];
+    const offset = dashes.slice(0, i).reduce((sum, d) => sum + d, 0);
+    return (
+      <Circle
+        key={i}
+        cx={size / 2}
+        cy={size / 2}
+        r={radius}
+        stroke={slice.color}
+        strokeWidth={strokeWidth}
+        strokeDasharray={`${dash} ${circumference - dash}`}
+        strokeDashoffset={-offset}
+        strokeLinecap="butt"
+        fill="none"
+      />
+    );
+  });
 
   return (
     <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>

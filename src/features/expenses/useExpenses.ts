@@ -1,5 +1,5 @@
 // 지출 목록 조회·변경과 동기화 재실행을 묶어 제공하는 훅
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import {
   deleteExpense,
   insertExpense,
@@ -18,6 +18,8 @@ export function useExpenses() {
   const [expenses, setExpenses] = useState<Expense[]>([]);
   const [loading, setLoading] = useState(true);
 
+  // Callers trigger reload explicitly (HomeScreen does it on focus) —
+  // no mount effect here, so mutation-only consumers stay render-quiet.
   const reload = useCallback(async () => {
     if (!userId) return;
     const rows = await listExpenses(userId);
@@ -25,10 +27,6 @@ export function useExpenses() {
     setLoading(false);
     await refreshPending(userId);
   }, [userId, refreshPending]);
-
-  useEffect(() => {
-    reload();
-  }, [reload]);
 
   const add = useCallback(
     async (draft: ExpenseDraft) => {

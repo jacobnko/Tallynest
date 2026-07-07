@@ -1,0 +1,55 @@
+{
+  "expo": {
+    "name": "Tallynest",
+    "slug": "tallynest",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "tallynest",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0F2854"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "app.jacobko.tallynest",
+      "infoPlist": {
+        "NSFaceIDUsageDescription": "Tallynest uses Face ID to unlock the app and protect your financial data."
+      }
+    },
+    "android": {
+      "package": "app.jacobko.tallynest",
+      "adaptiveIcon": {
+        "backgroundColor": "#1C4D8D",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-sqlite",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Tallynest uses Face ID to unlock the app and protect your financial data."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Tallynest needs photo access so you can attach a receipt to an expense.",
+          "cameraPermission": "Tallynest needs camera access so you can photograph a receipt."
+        }
+      ],
+      "expo-font",
+      "expo-web-browser"
+    ]
+  }
+}
